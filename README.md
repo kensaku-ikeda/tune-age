@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# TuneAge
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+自分だけの音楽遍歴を作成して、共有できるwebアプリです。
 
-Currently, two official plugins are available:
+## 想定ユーザー
+- 音楽が好き
+- 様々なアーティストを聞いてる
+- 好きなアーティストはなんですかという質問にこまる人
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 使用技術(仮)
+- React
+- TypeScript
 
-## React Compiler
+## 開発背景
+自分が音楽が好きなんですが、たくさんのアーティストが好きで、それをなかなか人に伝えるのが難しいと思ったので、簡単に共有できるサービスがほしいと思いました。アイデア自体は普遍的なものではありますが、競合があるから駄目、解決できる課題が小さいから駄目と切り捨てると一考に作れないと思ったので、
+あくまでポートフォリオにおける技術力の証明と、自分の困りごとを解決するような小さなサービスとして割り切りました。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the Oxlint configuration
+### 開発の進め方
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- 機能ごとに GitHub Issue を作成し、ブランチを分けて開発しています。
+- チーム開発を意識し、すべての変更を Pull Request 経由でマージしています。
+- `main` ブランチを保護し、目的・理由・確認内容を PR テンプレートに記録しています。
+- Conventional Commits 形式にコミットメッセージを統一し、commitlint と husky で自動チェックしています。
+- OxLint を使用してコードの品質をチェックしています。
+- 要件定義書やタスクごとの実装方針を `docs` フォルダに記録しています。
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### AI の活用
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- Claude をメンターとして活用し、ヒントを参考にしながらコードは自分で実装しています。
+- ブランチ作成やコミットなど、Git の定型作業は Claude に任せています。
+- コミット前には変更内容とメッセージを確認・承認する運用とし、利用ルールを `.claude/rules` に記載しています。
