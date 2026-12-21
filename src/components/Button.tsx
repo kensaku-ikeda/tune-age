@@ -3,9 +3,14 @@ type ButtonProps = {
 };
 
 export default function Button({ name }: ButtonProps) {
+
+  function ButtonEvent() {
+    console.log("ボタンがクリックされました");
+  }
+
   return (
     <>
-      <button className="border rounded-md">{name}</button>
+      <button className="border rounded-md" onClick={ButtonEvent}>{name}</button>
     </>
   );
 }
