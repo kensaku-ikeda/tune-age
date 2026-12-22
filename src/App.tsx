@@ -6,7 +6,7 @@ import { useState } from "react";
 function App() {
   const [input, setInput] = useState("");
 
-  function clickButton() {
+  function handleClick() {
     console.log(input);
   }
 
@@ -15,7 +15,7 @@ function App() {
       <main className="flex justify-center items-center min-h-screen">
         <h1 className="font-bold text-xl">Tune Age</h1>
         <Searchform inputValue={input} onInputChange={setInput} />
-        <Button name="検索" click={clickButton}/>
+        <Button name="検索" onClick={handleClick}/>
       </main>
     </>
   );
