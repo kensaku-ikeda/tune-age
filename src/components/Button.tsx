@@ -1,16 +1,12 @@
 type ButtonProps = {
   name: string;
+  click: () => void;
 };
 
-export default function Button({ name }: ButtonProps) {
-
-  function ButtonEvent() {
-    console.log("ボタンがクリックされました");
-  }
-
+export default function Button({ name, click }: ButtonProps) {
   return (
     <>
-      <button className="border rounded-md" onClick={ButtonEvent}>{name}</button>
+      <button className="border rounded-md" onClick={click}>{name}</button>
     </>
   );
 }
