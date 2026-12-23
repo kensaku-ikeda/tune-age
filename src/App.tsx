@@ -15,8 +15,12 @@ function App() {
       const response = await fetch(
         `https://itunes.apple.com/search?term=${encodeURIComponent(input)}&media=music`,
       );
-      const trackData = await response.json();
-      setTrack(trackData.results);
+      if (response.ok === true) {
+        const trackData = await response.json();
+        setTrack(trackData.results);
+      } else {
+        throw new Error("サーバーエラーが発生しました");
+      }
     } catch (error) {
       console.log(error);
       setError("エラーが発生しました");
@@ -27,10 +31,10 @@ function App() {
     <>
       <main className="flex flex-col justify-center items-center min-h-screen">
         <h1 className="font-bold text-xl">Tune Age</h1>
+        <p className="text-red-500">{error}</p>
         <Searchform inputValue={input} onInputChange={setInput} />
         <Button name="検索" onClick={handleClick} />
         <Songresult songArray={track} />
-        <p className="text-red-500">{error}</p>
       </main>
     </>
   );
