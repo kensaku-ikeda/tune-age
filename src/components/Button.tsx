@@ -1,12 +1,15 @@
 type ButtonProps = {
   name: string;
   onClick: () => void;
+  disabled: boolean;
 };
 
-export default function Button({ name, onClick }: ButtonProps) {
+export default function Button({ name, onClick, disabled }: ButtonProps) {
   return (
     <>
-      <button className="border rounded-md" onClick={onClick}>{name}</button>
+      <button className="border rounded-md" onClick={onClick} disabled={disabled}>
+        {name}
+      </button>
     </>
   );
 }

@@ -8,10 +8,12 @@ function App() {
   const [input, setInput] = useState("");
   const [track, setTrack] = useState([]);
   const [error, setError] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
 
   async function handleClick() {
     try {
       setError("");
+      setIsSearching(true);
       const response = await fetch(
         `https://itunes.apple.com/search?term=${encodeURIComponent(input)}&media=music`,
       );
@@ -24,6 +26,8 @@ function App() {
     } catch (error) {
       console.log(error);
       setError("エラーが発生しました");
+    } finally {
+      setIsSearching(false);
     }
   }
 
@@ -33,7 +37,7 @@ function App() {
         <h1 className="font-bold text-xl">Tune Age</h1>
         <p className="text-red-500">{error}</p>
         <Searchform inputValue={input} onInputChange={setInput} />
-        <Button name="検索" onClick={handleClick} />
+        <Button name="検索" onClick={handleClick} disabled={isSearching} />
         <Songresult songArray={track} />
       </main>
     </>
