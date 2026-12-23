@@ -14,7 +14,6 @@ function App() {
     );
 
     const trackData = await response.json();
-    console.log(trackData);
     setTrack(trackData.results);
   }
 
