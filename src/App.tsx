@@ -7,14 +7,20 @@ import Songresult from "./components/Songresult";
 function App() {
   const [input, setInput] = useState("");
   const [track, setTrack] = useState([]);
+  const [error, setError] = useState("");
 
   async function handleClick() {
-    const response = await fetch(
-      `https://itunes.apple.com/search?term=${encodeURIComponent(input)}&media=music`,
-    );
-
-    const trackData = await response.json();
-    setTrack(trackData.results);
+    try {
+      setError("");
+      const response = await fetch(
+        `https://itunes.apple.com/search?term=${encodeURIComponent(input)}&media=music`,
+      );
+      const trackData = await response.json();
+      setTrack(trackData.results);
+    } catch (error) {
+      console.log(error);
+      setError("エラーが発生しました");
+    }
   }
 
   return (
@@ -24,6 +30,7 @@ function App() {
         <Searchform inputValue={input} onInputChange={setInput} />
         <Button name="検索" onClick={handleClick} />
         <Songresult songArray={track} />
+        <p className="text-red-500">{error}</p>
       </main>
     </>
   );
