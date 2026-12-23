@@ -15,7 +15,7 @@ function App() {
       setError("");
       setIsSearching(true);
       const response = await fetch(
-        `https://itunes.apple.com/search?term=${encodeURIComponent(input)}&media=music`,
+        `https://itunes.apple.com/search?term=${encodeURIComponent(input)}&country=JP&media=music`,
       );
       if (response.ok === true) {
         const trackData = await response.json();
