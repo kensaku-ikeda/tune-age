@@ -3,6 +3,7 @@ import Searchform from "./components/Searchform";
 import Button from "./components/Button";
 import { useState } from "react";
 import Songresult from "./components/Songresult";
+import BirthYearAge from "./components/BirthYearAge";
 
 function App() {
   const [input, setInput] = useState("");
@@ -35,6 +36,7 @@ function App() {
     <>
       <main className="flex flex-col justify-center items-center min-h-screen">
         <h1 className="font-bold text-xl">Tune Age</h1>
+        <BirthYearAge />
         <p className="text-red-500">{error}</p>
         <Searchform inputValue={input} onInputChange={setInput} />
         <Button name="検索" onClick={handleClick} disabled={isSearching} />
