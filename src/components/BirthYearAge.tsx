@@ -1,6 +1,18 @@
 const currentYear = new Date().getFullYear();
 
-export default function BirthYearAge() {
+type BirthYearAgeProps = {
+  birthYear: string;
+  onBirthYearChange: (setBirthYear: string) => void;
+  historyAge: string;
+  onHistoryAgeChange: (setHistoryAge: string) => void;
+};
+
+export default function BirthYearAge({
+  birthYear,
+  onBirthYearChange,
+  historyAge,
+  onHistoryAgeChange,
+}: BirthYearAgeProps) {
   const birthYears = [];
   const historyAges = [];
 
@@ -36,14 +48,30 @@ export default function BirthYearAge() {
     <>
       <div className="flex">
         <h2>生まれた年</h2>
-        <select name="Age" id="">
+        <select
+          name="Age"
+          id=""
+          value={birthYear}
+          onChange={(e) => onBirthYearChange(e.target.value)}
+        >
+          <option value=""></option>
           {birthYearsOptions}
         </select>
 
+        <h2>{birthYear}</h2>
+
         <h2>何歳から振り返るか</h2>
-        <select name="" id="">
+        <select
+          name=""
+          id=""
+          value={historyAge}
+          onChange={(e) => onHistoryAgeChange(e.target.value)}
+        >
+          <option value=""></option>
           {historyAgesOptions}
         </select>
+
+        <h2>{historyAge}</h2>
       </div>
     </>
   );

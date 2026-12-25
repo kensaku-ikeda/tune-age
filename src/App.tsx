@@ -10,6 +10,8 @@ function App() {
   const [track, setTrack] = useState([]);
   const [error, setError] = useState("");
   const [isSearching, setIsSearching] = useState(false);
+  const [birthYear, setBirthYear] = useState("");
+  const [historyAges, setHistoryAges] = useState("");
 
   async function handleClick() {
     try {
@@ -36,7 +38,12 @@ function App() {
     <>
       <main className="flex flex-col justify-center items-center min-h-screen">
         <h1 className="font-bold text-xl">Tune Age</h1>
-        <BirthYearAge />
+        <BirthYearAge
+          birthYear={birthYear}
+          onBirthYearChange={setBirthYear}
+          historyAge={historyAges}
+          onHistoryAgeChange={setHistoryAges}
+        />
         <p className="text-red-500">{error}</p>
         <Searchform inputValue={input} onInputChange={setInput} />
         <Button name="検索" onClick={handleClick} disabled={isSearching} />
