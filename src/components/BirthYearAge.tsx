@@ -2,20 +2,32 @@ const currentYear = new Date().getFullYear();
 
 export default function BirthYearAge() {
   const birthYears = [];
+  const historyAges = [];
 
-  let i = 0;
   let Years = 1940;
+  let curAges = 10;
+  let maxAges = 60;
 
-  while (Years <= currentYear) {
-    birthYears[i] = Years;
-    Years += 1;
-    i++;
+  for (let year = Years; year <= currentYear; year++) {
+    birthYears.push(year);
+  }
+
+  for (let age = curAges; age <= maxAges; age++) {
+    historyAges.push(age);
   }
 
   const birthYearsOptions = birthYears.map((birthYear) => {
     return (
       <option key={birthYear} value={birthYear}>
         {birthYear}年
+      </option>
+    );
+  });
+
+  const historyAgesOptions = historyAges.map((historyAges) => {
+    return (
+      <option key={historyAges} value={historyAges}>
+        {historyAges}歳から
       </option>
     );
   });
@@ -30,7 +42,7 @@ export default function BirthYearAge() {
 
         <h2>何歳から振り返るか</h2>
         <select name="" id="">
-          <option value=""></option>
+          {historyAgesOptions}
         </select>
       </div>
     </>
