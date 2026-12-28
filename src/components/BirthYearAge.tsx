@@ -13,36 +13,51 @@ export default function BirthYearAge({
   historyAge,
   onHistoryAgeChange,
 }: BirthYearAgeProps) {
+  const currentAge = currentYear - Number(birthYear);
+
+  // 生まれ年の配列と選択肢を作成
   const birthYears = [];
-  const historyAges = [];
+  const startYear = 1940;
 
-  let Years = 1940;
-  let curAges = 10;
-  let maxAges = 60;
-
-  for (let year = Years; year <= currentYear; year++) {
+  for (let year = startYear; year <= currentYear; year++) {
     birthYears.push(year);
   }
 
-  for (let age = curAges; age <= maxAges; age++) {
+  const birthYearsOptions = birthYears.map((year) => (
+    <option key={year} value={year}>
+      {year}年
+    </option>
+  ));
+
+  // 振り返り年齢の配列と選択肢を作成
+  const historyAges = [];
+  const startAge = 10;
+  const maxAge = 60;
+
+  for (let age = startAge; age <= maxAge; age++) {
     historyAges.push(age);
   }
 
-  const birthYearsOptions = birthYears.map((birthYear) => {
-    return (
-      <option key={birthYear} value={birthYear}>
-        {birthYear}年
-      </option>
-    );
-  });
+  const historyAgesOptions = historyAges.map((age) => (
+    <option key={age} value={age}>
+      {age}歳から
+    </option>
+  ));
 
-  const historyAgesOptions = historyAges.map((historyAges) => {
-    return (
-      <option key={historyAges} value={historyAges}>
-        {historyAges}歳から
-      </option>
-    );
-  });
+  // タイムラインに表示する年齢と選択した年を作成
+  const timelineAges = [];
+
+  if (birthYear !== "" && historyAge !== "") {
+    for (let age = Number(historyAge); age <= currentAge; age++) {
+      timelineAges.push(age);
+    }
+  }
+
+  const displayTimeAges = timelineAges.map((age) => (
+    <span key={age}>
+      {age}歳 {Number(birthYear) + age}年
+    </span>
+  ));
 
   return (
     <>
@@ -58,8 +73,6 @@ export default function BirthYearAge({
           {birthYearsOptions}
         </select>
 
-        <h2>{birthYear}</h2>
-
         <h2>何歳から振り返るか</h2>
         <select
           name=""
@@ -70,8 +83,7 @@ export default function BirthYearAge({
           <option value=""></option>
           {historyAgesOptions}
         </select>
-
-        <h2>{historyAge}</h2>
+        <h2 className="flex flex-col">{displayTimeAges}</h2>
       </div>
     </>
   );
